@@ -1,0 +1,32 @@
+{% extends "index.html" %}
+
+{% block title %} {{ section.title }} {% endblock title %}
+
+{% block meta %}
+    <link rel="canonical" href="{{current_url | safe}}">
+    <meta name="description" content="{{ section.description | safe }}">
+{% endblock meta %}
+
+{% block content %}
+    <div class="cover-wrapper">
+        <img
+            src="/cover_medium.webp"
+            alt="Two bears reading together at sunset, symbolizing the student-tutor relationship"
+            class="cover"
+            srcset="/cover_small.webp 320w, /cover_medium.webp 640w, /cover_large.webp 1024w"
+            sizes="(max-width: 830px) calc(85vw - 25.5px), 654px"
+            fetchpriority="high"
+        />
+        <div class="cover-header">
+            <h1 class="cover-title">
+                {% if section.extra.alt_title %}
+                    {{ section.extra.alt_title }}
+                {% else %}
+                    {{ section.title }}
+                {% endif %}
+            </h1>
+            <div class="cover-tagline">From A-B-C to Shakespeare</div>
+        </div>
+    </div>
+    {{ section.content | safe }}
+{% endblock content %}
